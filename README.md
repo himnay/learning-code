@@ -1,6 +1,7 @@
 # <span style="color:hsl(132,80%,58%)">learning-code</span>
 
-## <span style="color:hsl(270,80%,58%)">Table of contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(270,80%,58%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 📖 [Overview](#overview)
 2. 🚀 [Build and run](#build-and-run)
@@ -23,7 +24,7 @@
 9. 📝 [Scratch pad](#scratch-pad)
 
 <a id="overview"></a>
-## <span style="color:hsl(47,80%,50%)">1. 📖 Overview</span>
+## <span style="color:hsl(47,80%,50%)">1. 📖 <a name="h-01-overview"><img src="images/icons/heading/README/01-overview.svg" height="36" align="middle" alt="Overview"></a></span>
 
 A practice project for Java coding problems: Streams API exercises, classic interview and
 competitive-programming problems (Blind 75 style), concurrency, and design patterns. All code lives
@@ -41,7 +42,7 @@ with its git history. The notes link to these examples instead of copying code.
 | Reports | Allure 2 and a test knowledge graph: see [Test reports](#test-reports)                              |
 
 <a id="build-and-run"></a>
-## <span style="color:hsl(185,80%,58%)">2. 🚀 Build and run</span>
+## <span style="color:hsl(185,80%,58%)">2. 🚀 <a name="h-02-build-and-run"><img src="images/icons/heading/README/02-build-and-run.svg" height="36" align="middle" alt="Build and run"></a></span>
 
 <a id="prerequisites"></a>
 ### <span style="color:hsl(322,80%,58%)">2.1 Prerequisites</span>
@@ -82,7 +83,7 @@ compiled by the build but only run from the IDE.
    artifact. This step runs even when a test fails.
 
 <a id="test-reports"></a>
-## <span style="color:hsl(15,80%,58%)">3. 📊 Test reports</span>
+## <span style="color:hsl(15,80%,58%)">3. 📊 <a name="h-03-test-reports"><img src="images/icons/heading/README/03-test-reports.svg" height="36" align="middle" alt="Test reports"></a></span>
 
 Every test run feeds two reports. Each is a single self-contained HTML file that opens straight from
 the file system, and CI uploads both as the `test-reports` artifact of every run.
@@ -137,7 +138,7 @@ Each test's `@DisplayName` becomes its name in the report. On first use the plug
 2 command line into `.allure/`, which git ignores.
 
 <a id="project-layout"></a>
-## <span style="color:hsl(67,80%,50%)">4. 🗂️ Project layout</span>
+## <span style="color:hsl(67,80%,50%)">4. 🗂️ <a name="h-04-project-layout"><img src="images/icons/heading/README/04-project-layout.svg" height="36" align="middle" alt="Project layout"></a></span>
 
 ```
 src/test/java/
@@ -155,7 +156,7 @@ src/test/resources/
 ```
 
 <a id="dtos"></a>
-## <span style="color:hsl(205,80%,58%)">5. 🧱 DTOs</span>
+## <span style="color:hsl(205,80%,58%)">5. 🧱 <a name="h-05-dtos"><img src="images/icons/heading/README/05-dtos.svg" height="36" align="middle" alt="DTOs"></a></span>
 
 **Package:** [`com/org/learning/dto`](src/test/java/com/org/learning/dto)
 
@@ -168,7 +169,7 @@ src/test/resources/
 [`EmployeeTest`](src/test/java/com/org/learning/dto/EmployeeTest.java) covers the record's validation and its convenience constructors.
 
 <a id="streams-api"></a>
-## <span style="color:hsl(342,80%,58%)">6. 🌊 Streams API</span>
+## <span style="color:hsl(342,80%,58%)">6. 🌊 <a name="h-06-streams-api"><img src="images/icons/heading/README/06-streams-api.svg" height="36" align="middle" alt="Streams API"></a></span>
 
 **Package:** [`com/org/learning/core/stream`](src/test/java/com/org/learning/core/stream)
 
@@ -234,7 +235,7 @@ src/test/resources/
 | [`ProgramDeadLock`](src/test/java/com/org/learning/core/stream/ProgramDeadLock.java)                       | Deadlock-avoidance demo: two threads acquiring `ReentrantLock`s in opposite order, defused via `tryLock` with timeout                                                            |
 
 <a id="interview-problems"></a>
-## <span style="color:hsl(172,80%,58%)">7. 🧩 Interview problems</span>
+## <span style="color:hsl(172,80%,58%)">7. 🧩 <a name="h-07-interview-problems"><img src="images/icons/heading/README/07-interview-problems.svg" height="36" align="middle" alt="Interview problems"></a></span>
 
 **Package:** [`com/org/learning/problems`](src/test/java/com/org/learning/problems)
 
@@ -403,7 +404,7 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Rotate Array                           | [`rotateArray`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1707)    |
 
 <a id="design-patterns"></a>
-## <span style="color:hsl(297,80%,58%)">8. 🏗️ Design patterns</span>
+## <span style="color:hsl(297,80%,58%)">8. 🏗️ <a name="h-08-design-patterns"><img src="images/icons/heading/README/08-design-patterns.svg" height="36" align="middle" alt="Design patterns"></a></span>
 
 **Package:** [`com/org/learning/core/stream/thread/singleton`](src/test/java/com/org/learning/core/stream/thread/singleton)
 
@@ -415,7 +416,7 @@ One JUnit test per problem, organized below by category. Helper data structures 
 [`ProblemSingletonTest`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingletonTest.java) checks both: one instance, and reflection, deserialization and cloning cannot make a second.
 
 <a id="scratch-pad"></a>
-## <span style="color:hsl(75,80%,50%)">9. 📝 Scratch pad</span>
+## <span style="color:hsl(75,80%,50%)">9. 📝 <a name="h-09-scratch-pad"><img src="images/icons/heading/README/09-scratch-pad.svg" height="36" align="middle" alt="Scratch pad"></a></span>
 
 [`ScrapPad`](src/test/java/ScrapPad.java) (default package) — quick experiments: the BOFA employee exercise plus small helpers (average, case change, even/odd sum, de-dup, starts-with filtering).
 

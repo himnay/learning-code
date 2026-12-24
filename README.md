@@ -78,7 +78,7 @@ Two classes have a `main()` instead of tests: `ProgramDeadLock` ([6.3](#other-st
 
 1. It checks out `learning-bom` and `super-pom` and installs them, since they are not on Maven
    Central.
-2. It runs `mvn verify` on Temurin 27.
+2. It runs `mvn verify` on Azul Zulu 27.
 3. It builds the Allure report and uploads it, with the knowledge graph, as the run's `test-reports`
    artifact. This step runs even when a test fails.
 

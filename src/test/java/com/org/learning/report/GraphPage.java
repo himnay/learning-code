@@ -454,7 +454,7 @@ final class GraphPage {
                 case '\t' -> out.append("\\t");
                 // Keeps a "</script>" inside some source code from closing the page's script element.
                 case '<' -> out.append("\\u003c");
-                case ' ', ' ' -> out.append(String.format("\\u%04x", (int) c));
+                case '\u2028', '\u2029' -> out.append(String.format("\\u%04x", (int) c));
                 default -> {
                     if (c < 0x20) {
                         out.append(String.format("\\u%04x", (int) c));

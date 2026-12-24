@@ -2,8 +2,6 @@ package com.org.learning.core.stream;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -12,7 +10,6 @@ import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ExtendWith(MockitoExtension.class)
 class ProblemStreamInt {
 
     @Test
@@ -83,7 +80,8 @@ class ProblemStreamInt {
                 .collect(Collectors.reducing((x, y) -> x + y));
         System.out.println(collectReduce.get());
 
-        // option 4
+        // option 4: works, but don't do this. A lambda that changes something outside the stream is easy to
+        // get wrong, and map() may even be skipped when the result doesn't need it.
         AtomicInteger atomicInteger = new AtomicInteger();
         IntStream.rangeClosed(1, 5)
                 .map(i -> atomicInteger.addAndGet(i))
@@ -119,9 +117,10 @@ class ProblemStreamInt {
         Integer min = numbers.stream().min(Integer::compareTo).get();
         Integer max = numbers.stream().max(Integer::compareTo).get();
 
-        // use set O(1) instead of list O(N)
+        // a set answers contains() in O(1), a list in O(N)
+        var present = Set.copyOf(numbers);
         var missingNumbers = IntStream.rangeClosed(min, max)
-                .filter(i -> !numbers.contains(i))
+                .filter(i -> !present.contains(i))
                 .boxed()
                 .collect(Collectors.toList());
         System.out.println("Missing numbers : " + missingNumbers);
@@ -150,34 +149,37 @@ class ProblemStreamInt {
     @Test
     @DisplayName("find second smallest and second largest number in a list")
     void secondSmallestLargest() {
-        OptionalInt smallest = IntStream.rangeClosed(1, 10)
-                .boxed()
+        var numbers = List.of(4, 9, 1, 9, 7, 1);
+
+        // without distinct() the second largest of 9, 9, 7 would be 9
+        Optional<Integer> smallest = numbers.stream()
+                .distinct()
                 .sorted()
                 .skip(1)
-                .mapToInt(Integer::intValue)
                 .findFirst();
 
-        OptionalInt largest = IntStream.rangeClosed(1, 10)
-                .boxed()
-                .sorted((a, b) -> Integer.compare(b, a))
+        Optional<Integer> largest = numbers.stream()
+                .distinct()
+                .sorted(Comparator.reverseOrder())
                 .skip(1)
-                .mapToInt(Integer::intValue)
                 .findFirst();
-        assertThat(smallest).hasValue(2);
-        assertThat(largest).hasValue(9);
+        assertThat(smallest).contains(4);
+        assertThat(largest).contains(7);
     }
 
     @Test
-    @DisplayName("reverse an array of int and sort it")
+    @DisplayName("reverse a list of int, and sort it")
     void reverseArrayOfInt() {
-        var numbers = List.of(5, 4, 3, 2, 1);
+        var numbers = List.of(5, 1, 4);
 
-        var reverseNumbers = numbers.reversed().stream()
+        var reversed = numbers.reversed();
+        var sorted = numbers.stream()
                 .sorted()
                 .toList();
-        System.out.println(numbers);
-        System.out.println(reverseNumbers);
-        assertThat(reverseNumbers).containsExactly(1, 2, 3, 4, 5);
+        System.out.println(reversed);
+        System.out.println(sorted);
+        assertThat(reversed).containsExactly(4, 1, 5);
+        assertThat(sorted).containsExactly(1, 4, 5);
     }
 
     @Test
@@ -200,15 +202,17 @@ class ProblemStreamInt {
     @DisplayName("count even and odd numbers in a list")
     void countEvenOddNumbers() {
         var numbers = List.of(1, 2, 3, 4, 5, 6);
-        Long sum = numbers.stream()
+        // option 1: only the even numbers
+        Long evenCount = numbers.stream()
                 .reduce(0L, (count, a) -> a % 2 == 0 ? count + 1 : count, Long::sum);
 
+        // option 2: both at once
         Map<Boolean, Long> result = numbers.stream()
                 .collect(Collectors.partitioningBy(n -> n % 2 == 0, Collectors.counting()));
 
         System.out.println("Even Count : " + result.get(true));
         System.out.println("Odd Count : " + result.get(false));
-        assertThat(sum).isEqualTo(3L);
+        assertThat(evenCount).isEqualTo(3L);
         assertThat(result).containsEntry(true, 3L).containsEntry(false, 3L);
     }
 

@@ -26,19 +26,19 @@
 <a id="overview"></a>
 ## <span style="color:hsl(47,80%,50%)">1. 📖 <a name="h-01-overview"><img src="images/icons/heading/README/01-overview.svg" height="36" align="middle" alt="Overview"></a></span>
 
-A practice project for Java coding problems: Streams API exercises, classic interview and
-competitive-programming problems (Blind 75 style), concurrency, and design patterns. All code lives
-under the **test** source root (`src/test/java`) and runs as JUnit tests, or as runnable `main()`
-snippets.
+A practice project for Java coding problems: Streams API exercises, interview problems (including most
+of the well-known "Blind 75" list), two singletons and a deadlock demo.
 
-This project used to be the `java-code/` module of the `learning` notes repository, and it moved here
-with its git history. The notes link to these examples instead of copying code.
+Every exercise is a JUnit test. It solves one problem in a few lines and asserts the answer, so you can
+read the solution, change it, and see at once whether it still works. That is also why all the code is
+in `src/test/java`. The [`learning`](https://github.com/himnay/learning) notes explain the topics and
+link here for running code.
 
 | Concern | Choice                                                                                              |
 |---------|-----------------------------------------------------------------------------------------------------|
 | Java    | 27, inherited from the `super-pom` 1.2.2 parent's `java.version`, so `maven.compiler.release` is 27 |
-| Tests   | JUnit 6, AssertJ and Mockito, from `spring-boot-starter-test` (Spring Boot 4.1.2)                   |
-| Helpers | Lombok 1.18.48 (provided); `commons-lang3` and `commons-collections4` in tests                      |
+| Tests   | JUnit 6 and AssertJ, from `spring-boot-starter-test` (Spring Boot 4.1.2)                            |
+| Helpers | Lombok 1.18.48 (provided) and `commons-lang3`                                                       |
 | Reports | Allure 2 and a test knowledge graph: see [Test reports](#test-reports)                              |
 
 <a id="build-and-run"></a>
@@ -68,8 +68,8 @@ The exercises are named after the problem they solve (`Problem*`, `CompetitivePr
 patterns would skip them. From the IDE, they run like any other JUnit test. Every exercise asserts
 its result, so a broken solution fails the build. `mvn verify` is what CI runs.
 
-The classes with a `main()` instead of tests ([6.3](#other-stream-programs), [9](#scratch-pad)) are
-compiled by the build but only run from the IDE.
+Two classes have a `main()` instead of tests: `ProgramDeadLock` ([6.3](#other-stream-programs)) and
+`ScrapPad` ([9](#scratch-pad)). The build compiles them, and you run them from the IDE.
 
 <a id="continuous-integration"></a>
 ### <span style="color:hsl(237,80%,58%)">2.3 Continuous integration</span>
@@ -180,18 +180,18 @@ src/test/resources/
 
 | Exercise                                   | Test                                                                                                    |
 |--------------------------------------------|---------------------------------------------------------------------------------------------------------|
-| Filter even numbers                        | [`evenNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L20)                    |
-| Min / max of a list                        | [`minMaxNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L32)                  |
-| Min / max via `reduce`                     | [`minMaxNumberUsingReduce`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L50)       |
-| Sum of numbers                             | [`sumNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L69)                     |
-| Find duplicates                            | [`findDuplicateNumbers`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L101)          |
-| Find missing number in a list              | [`findMissingNoInAList`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L114)         |
-| Generate even / odd numbers                | [`generateEvenOddNumbers`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L133)       |
-| Second smallest / largest                  | [`secondSmallestLargest`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L152)        |
-| Reverse an int array                       | [`reverseArrayOfInt`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L172)            |
-| Longest / shortest word                    | [`longAndShortWord`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L185)             |
-| Count even vs odd                          | [`countEvenOddNumbers`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L201)          |
-| Flatten nested lists, top 3 distinct, desc | [`flattenAndDistinctDescending`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L217) |
+| Double the even numbers                    | [`evenNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L17)                    |
+| Min / max of a list                        | [`minMaxNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L29)                  |
+| Min / max via `reduce`                     | [`minMaxNumberUsingReduce`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L47)       |
+| Sum of numbers                             | [`sumNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L66)                     |
+| Find duplicates                            | [`findDuplicateNumbers`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L99)          |
+| Find missing number in a list              | [`findMissingNoInAList`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L112)         |
+| Generate even / odd numbers                | [`generateEvenOddNumbers`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L132)       |
+| Second smallest / largest                  | [`secondSmallestLargest`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L151)        |
+| Reverse a list, sort it                    | [`reverseArrayOfInt`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L172)            |
+| Longest / shortest word                    | [`longAndShortWord`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L187)             |
+| Count even vs odd                          | [`countEvenOddNumbers`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L203)          |
+| Flatten nested lists, top 3 distinct, desc | [`flattenAndDistinctDescending`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L221) |
 
 <a id="problem-stream-string"></a>
 ### <span style="color:hsl(257,80%,58%)">6.2 ProblemStreamString — string and collection stream exercises</span>
@@ -200,39 +200,39 @@ src/test/resources/
 
 | Exercise                                        | Test                                                                                                                    |
 |-------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| Character occurrence count                      | [`occurrenceNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L26)                           |
-| Filter out null strings                         | [`filterNonNullString`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L36)                        |
-| Map to upper case                               | [`upperCase`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L47)                                  |
-| Remove duplicates                               | [`removeDup`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L58)                                  |
-| Merge lists and de-duplicate                    | [`mergeListAndDeDup`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L69)                          |
-| Longest word in a sentence                      | [`longestWord`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L90)                                |
-| Reverse then sort strings                       | [`reverseAndSortString`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L102)                       |
-| Merge two lists                                 | [`mergeList`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L115)                                 |
-| Move all 1s to the end                          | [`moveAllOneToEnd`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L130)                           |
-| Reverse a string                                | [`stringReverse`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L140)                             |
-| Sort strings (asc / desc)                       | [`sortStrings`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L151)                               |
-| Word occurrence count                           | [`occurrenceOfWord`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L175)                          |
-| Common words between lists                      | [`commonWord`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L185)                                |
-| Extract digits from alphanumeric string and sum | [`filterNumbersFromAlphaNumericStringAndSum`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L199) |
-| Character with minimum occurrence               | [`countMinOccurrence`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L212)                        |
-| Find longest string                             | [`findLongestString`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L227)                         |
-| Length of last word in a sentence               | [`lengthOfLastWordInASentence`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L244)               |
-| Split a string                                  | [`stringSplit`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L256)                               |
-| Unique characters                               | [`uniqueCharacters`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L266)                          |
-| Second highest salary                           | [`secondHighestSalary`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L294)                       |
-| Partition into odd / even                       | [`partitionOddEven`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L314)                          |
-| Group employees by location                     | [`findEmployeeBasedOnLocation`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L325)               |
-| Count and sort by frequency                     | [`countSortFrequency`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L356)                        |
-| Group, separate, and sort                       | [`groupSeparateAndSort`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L376)                      |
+| Character occurrence count                      | [`occurrenceNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L22)                           |
+| Filter out null and blank                       | [`filterNonNullString`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L32)                        |
+| Map to upper case                               | [`upperCase`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L43)                                  |
+| Remove duplicates                               | [`removeDup`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L54)                                  |
+| Merge lists and de-duplicate                    | [`mergeListAndDeDup`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L65)                          |
+| Longest word in a list                          | [`longestWord`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L86)                                |
+| Reverse then sort strings                       | [`reverseAndSortString`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L98)                       |
+| Append the 1s of a list                         | [`mergeList`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L111)                                 |
+| Move all 1s to the end                          | [`moveAllOneToEnd`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L126)                           |
+| Reverse a string                                | [`stringReverse`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L136)                             |
+| Sort strings (asc / desc)                       | [`sortStrings`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L147)                               |
+| Word occurrence count                           | [`occurrenceOfWord`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L171)                          |
+| Common words between lists                      | [`commonWord`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L181)                                |
+| Extract digits from alphanumeric string and sum | [`filterNumbersFromAlphaNumericStringAndSum`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L195) |
+| Character with minimum occurrence               | [`countMinOccurrence`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L208)                        |
+| Find longest string                             | [`findLongestString`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L223)                         |
+| Length of last word in a sentence               | [`lengthOfLastWordInASentence`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L240)               |
+| Split a string                                  | [`stringSplit`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L252)                               |
+| Does a word repeat a letter?                    | [`uniqueCharacters`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L262)                          |
+| Second highest salary                           | [`secondHighestSalary`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L290)                       |
+| Partition into odd / even                       | [`partitionOddEven`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L310)                          |
+| Students of one city, sorted                    | [`findEmployeeBasedOnLocation`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L321)               |
+| Count and sort by frequency                     | [`countSortFrequency`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L352)                        |
+| Names per city, comma-joine                     | [`groupSeparateAndSort`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L372)                      |
 
 <a id="other-stream-programs"></a>
 ### <span style="color:hsl(35,80%,58%)">6.3 Other stream and concurrency programs</span>
 
-| Class                                                                                                      | Description                                                                                                                                                                      |
-|------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [`ProblemStreamBOFA`](src/test/java/com/org/learning/core/stream/ProblemStreamBOFA.java)                   | Employee-dataset exercise (interview style): min/max salary overall and per department, total & average salary by department, parallel processing, partition by salary threshold |
-| [`ProblemStreamFindNonRepeat`](src/test/java/com/org/learning/core/stream/ProblemStreamFindNonRepeat.java) | First non-repeating character using `groupingBy` into a `LinkedHashMap` to preserve insertion order                                                                              |
-| [`ProgramDeadLock`](src/test/java/com/org/learning/core/stream/ProgramDeadLock.java)                       | Deadlock-avoidance demo: two threads acquiring `ReentrantLock`s in opposite order, defused via `tryLock` with timeout                                                            |
+| Class                                                                                                      | Description                                                                                                                                                                    |
+|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`ProblemStreamBOFA`](src/test/java/com/org/learning/core/stream/ProblemStreamBOFA.java)                   | Employee-dataset exercise (interview style): lowest and highest salary overall and per department, total and average per department in parallel, and a split at a salary limit |
+| [`ProblemStreamFindNonRepeat`](src/test/java/com/org/learning/core/stream/ProblemStreamFindNonRepeat.java) | First non-repeating character using `groupingBy` into a `LinkedHashMap`, which keeps the order of first appearance                                                             |
+| [`ProgramDeadLock`](src/test/java/com/org/learning/core/stream/ProgramDeadLock.java)                       | Demo with `main()`: two threads take two `ReentrantLock`s in opposite order, and `tryLock` with a time limit keeps them from waiting forever                                   |
 
 <a id="interview-problems"></a>
 ## <span style="color:hsl(172,80%,58%)">7. 🧩 <a name="h-07-interview-problems"><img src="images/icons/heading/README/07-interview-problems.svg" height="36" align="middle" alt="Interview problems"></a></span>
@@ -244,15 +244,15 @@ src/test/resources/
 
 | Problem                                             | Test                                                                                                                |
 |-----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
-| String rotation check (is `s2` a rotation of `s1`?) | [`ProblemRotationCheck.stringRotationCheck`](src/test/java/com/org/learning/problems/ProblemRotationCheck.java#L14) |
-| Best time to buy/sell stock                         | [`ProblemBuySellStock.buySellStock`](src/test/java/com/org/learning/problems/ProblemBuySellStock.java#L17)          |
+| String rotation check (is `s2` a rotation of `s1`?) | [`ProblemRotationCheck.stringRotationCheck`](src/test/java/com/org/learning/problems/ProblemRotationCheck.java#L11) |
+| Best time to buy/sell stock                         | [`ProblemBuySellStock.buySellStock`](src/test/java/com/org/learning/problems/ProblemBuySellStock.java#L14)          |
 
 <a id="competitive-problems"></a>
 ### <span style="color:hsl(87,80%,58%)">7.2 CompetitiveProblems — Blind-75-style collection</span>
 
 **Class:** [`CompetitiveProblems`](src/test/java/com/org/learning/problems/CompetitiveProblems.java)
 
-One JUnit test per problem, organized below by category. Helper data structures defined at the top of the class: [`ListNode`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L18), [`TreeNode`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L27), [`GraphNode`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L37), [`Trie`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L51), [`WordDictionary`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L79), [`MedianFinder`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L104), [`Codec`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L121).
+One JUnit test per problem, organized below by category. Helper data structures defined at the top of the class: [`ListNode`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L12), [`TreeNode`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L21), [`GraphNode`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L31), [`Trie`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L45), [`WordDictionary`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L73), [`MedianFinder`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L98), [`Codec`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L115).
 
 **Categories:** [Array](#cp-array) · [Binary / bit manipulation](#cp-binary) · [Dynamic programming](#cp-dynamic-programming) · [Graph](#cp-graph) · [Interval](#cp-interval) · [Linked list](#cp-linked-list) · [Matrix](#cp-matrix) · [String](#cp-string) · [Tree](#cp-tree) · [Heap](#cp-heap) · [Misc](#cp-misc)
 
@@ -291,50 +291,50 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Climbing Stairs                | [`climbingStairs`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L378)               |
 | Coin Change                    | [`coinChange`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L391)                   |
 | Longest Increasing Subsequence | [`longestIncreasingSubsequence`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L405) |
-| Longest Common Subsequence     | [`longestCommonSubsequence`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L424)     |
-| Word Break                     | [`wordBreak`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L438)                    |
-| Combination Sum                | [`combinationSum`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L456)               |
-| House Robber                   | [`houseRobber`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L479)                  |
-| House Robber II                | [`houseRobberII`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L492)                |
-| Decode Ways                    | [`decodeWays`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L510)                   |
-| Unique Paths                   | [`uniquePaths`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L525)                  |
-| Jump Game                      | [`jumpGame`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L540)                     |
+| Longest Common Subsequence     | [`longestCommonSubsequence`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L426)     |
+| Word Break                     | [`wordBreak`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L440)                    |
+| Combination Sum                | [`combinationSum`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L458)               |
+| House Robber                   | [`houseRobber`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L480)                  |
+| House Robber II                | [`houseRobberII`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L493)                |
+| Decode Ways                    | [`decodeWays`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L512)                   |
+| Unique Paths                   | [`uniquePaths`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L527)                  |
+| Jump Game                      | [`jumpGame`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L542)                     |
 
 <a id="cp-graph"></a>
 #### <span style="color:hsl(277,80%,58%)">Graph</span>
 
 | Problem                        | Test                                                                                                   |
 |--------------------------------|--------------------------------------------------------------------------------------------------------|
-| Clone Graph                    | [`cloneGraph`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L549)                  |
-| Course Schedule                | [`courseSchedule`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L572)              |
-| Pacific Atlantic Water Flow    | [`pacificAtlanticWaterFlow`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L597)    |
-| Number of Islands              | [`numberOfIslands`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L625)             |
-| Longest Consecutive Sequence   | [`longestConsecutiveSequence`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L650)  |
-| Alien Dictionary               | [`alienDictionary`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L667)             |
-| Graph Valid Tree               | [`graphValidTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L702)              |
-| Number of Connected Components | [`numberOfConnectedComponents`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L732) |
+| Clone Graph                    | [`cloneGraph`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L551)                  |
+| Course Schedule                | [`courseSchedule`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L574)              |
+| Pacific Atlantic Water Flow    | [`pacificAtlanticWaterFlow`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L599)    |
+| Number of Islands              | [`numberOfIslands`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L627)             |
+| Longest Consecutive Sequence   | [`longestConsecutiveSequence`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L652)  |
+| Alien Dictionary               | [`alienDictionary`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L669)             |
+| Graph Valid Tree               | [`graphValidTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L707)              |
+| Number of Connected Components | [`numberOfConnectedComponents`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L737) |
 
 <a id="cp-interval"></a>
 #### <span style="color:hsl(55,80%,50%)">Interval</span>
 
 | Problem                   | Test                                                                                               |
 |---------------------------|----------------------------------------------------------------------------------------------------|
-| Insert Interval           | [`insertInterval`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L759)          |
-| Merge Intervals           | [`mergeIntervals`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L777)          |
-| Non-overlapping Intervals | [`nonOverlappingIntervals`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L795) |
-| Meeting Rooms             | [`meetingRooms`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L808)            |
-| Meeting Rooms II          | [`meetingRoomsII`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L818)          |
+| Insert Interval           | [`insertInterval`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L764)          |
+| Merge Intervals           | [`mergeIntervals`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L782)          |
+| Non-overlapping Intervals | [`nonOverlappingIntervals`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L800) |
+| Meeting Rooms             | [`meetingRooms`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L813)            |
+| Meeting Rooms II          | [`meetingRoomsII`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L823)          |
 
 <a id="cp-linked-list"></a>
 #### <span style="color:hsl(192,80%,58%)">Linked list</span>
 
 | Problem                          | Test                                                                                                  |
 |----------------------------------|-------------------------------------------------------------------------------------------------------|
-| Reverse a Linked List            | [`reverseALinkedList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L831)         |
-| Detect Cycle in a Linked List    | [`detectCycleInALinkedList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L846)   |
-| Merge Two Sorted Lists           | [`mergeTwoSortedLists`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L867)        |
-| Merge K Sorted Lists             | [`mergeKSortedLists`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L886)          |
-| Remove Nth Node From End of List | [`removeNthNodeFromEndOfList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L903) |
+| Reverse a Linked List            | [`reverseALinkedList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L836)         |
+| Detect Cycle in a Linked List    | [`detectCycleInALinkedList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L850)   |
+| Merge Two Sorted Lists           | [`mergeTwoSortedLists`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L871)        |
+| Merge K Sorted Lists             | [`mergeKSortedLists`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L893)          |
+| Remove Nth Node From End of List | [`removeNthNodeFromEndOfList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L906) |
 | Reorder List                     | [`reorderList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L922)                |
 
 <a id="cp-matrix"></a>
@@ -342,83 +342,83 @@ One JUnit test per problem, organized below by category. Helper data structures 
 
 | Problem           | Test                                                                                       |
 |-------------------|--------------------------------------------------------------------------------------------|
-| Set Matrix Zeroes | [`setMatrixZeroes`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L955) |
-| Spiral Matrix     | [`spiralMatrix`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L981)    |
-| Rotate Image      | [`rotateImage`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1001)    |
-| Word Search       | [`wordSearch`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1023)     |
+| Set Matrix Zeroes | [`setMatrixZeroes`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L952) |
+| Spiral Matrix     | [`spiralMatrix`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L978)    |
+| Rotate Image      | [`rotateImage`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L998)     |
+| Word Search       | [`wordSearch`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1020)     |
 
 <a id="cp-string"></a>
 #### <span style="color:hsl(107,80%,58%)">String</span>
 
 | Problem                                        | Test                                                                                                                   |
 |------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
-| Longest Substring Without Repeating Characters | [`longestSubstringWithoutRepeatingCharacters`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1046) |
-| Longest Repeating Character Replacement        | [`longestRepeatingCharacterReplacement`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1060)       |
-| Minimum Window Substring                       | [`minimumWindowSubstring`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1075)                     |
-| Valid Anagram                                  | [`validAnagram`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1103)                               |
-| Group Anagrams                                 | [`groupAnagrams`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1115)                              |
-| Valid Parentheses                              | [`validParentheses`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1129)                           |
-| Valid Palindrome                               | [`validPalindrome`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1143)                            |
-| Longest Palindromic Substring                  | [`longestPalindromicSubstring`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1162)                |
-| Palindromic Substrings                         | [`palindromicSubstrings`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1184)                      |
-| Encode and Decode Strings                      | [`encodeAndDecodeStrings`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1206)                     |
+| Longest Substring Without Repeating Characters | [`longestSubstringWithoutRepeatingCharacters`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1043) |
+| Longest Repeating Character Replacement        | [`longestRepeatingCharacterReplacement`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1057)       |
+| Minimum Window Substring                       | [`minimumWindowSubstring`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1072)                     |
+| Valid Anagram                                  | [`validAnagram`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1100)                               |
+| Group Anagrams                                 | [`groupAnagrams`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1112)                              |
+| Valid Parentheses                              | [`validParentheses`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1126)                           |
+| Valid Palindrome                               | [`validPalindrome`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1140)                            |
+| Longest Palindromic Substring                  | [`longestPalindromicSubstring`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1159)                |
+| Palindromic Substrings                         | [`palindromicSubstrings`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1181)                      |
+| Encode and Decode Strings                      | [`encodeAndDecodeStrings`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1203)                     |
 
 <a id="cp-tree"></a>
 #### <span style="color:hsl(245,80%,58%)">Tree</span>
 
 | Problem                                         | Test                                                                                                                           |
 |-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| Maximum Depth of Binary Tree                    | [`maximumDepthOfBinaryTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1214)                           |
-| Same Tree                                       | [`sameTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1230)                                           |
-| Invert / Flip Binary Tree                       | [`invertFlipBinaryTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1248)                               |
-| Binary Tree Maximum Path Sum                    | [`binaryTreeMaximumPathSum`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1271)                           |
-| Binary Tree Level Order Traversal               | [`binaryTreeLevelOrderTraversal`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1292)                      |
-| Serialize and Deserialize Binary Tree           | [`serializeAndDeserializeBinaryTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1318)                  |
-| Subtree of Another Tree                         | [`subtreeOfAnotherTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1375)                               |
-| Construct Binary Tree from Preorder and Inorder | [`constructBinaryTreeFromPreorderAndInorderTraversal`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1396) |
-| Validate Binary Search Tree                     | [`validateBinarySearchTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1419)                           |
-| Kth Smallest Element in a BST                   | [`kthSmallestElementInABST`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1434)                           |
-| Lowest Common Ancestor of BST                   | [`lowestCommonAncestorOfBST`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1456)                          |
-| Implement Trie (Prefix Tree)                    | [`implementTriePrefixTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1474)                            |
-| Add and Search Word                             | [`addAndSearchWord`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1484)                                   |
-| Word Search II                                  | [`wordSearchII`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1497)                                       |
+| Maximum Depth of Binary Tree                    | [`maximumDepthOfBinaryTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1211)                           |
+| Same Tree                                       | [`sameTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1227)                                           |
+| Invert / Flip Binary Tree                       | [`invertFlipBinaryTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1245)                               |
+| Binary Tree Maximum Path Sum                    | [`binaryTreeMaximumPathSum`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1268)                           |
+| Binary Tree Level Order Traversal               | [`binaryTreeLevelOrderTraversal`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1289)                      |
+| Serialize and Deserialize Binary Tree           | [`serializeAndDeserializeBinaryTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1314)                  |
+| Subtree of Another Tree                         | [`subtreeOfAnotherTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1369)                               |
+| Construct Binary Tree from Preorder and Inorder | [`constructBinaryTreeFromPreorderAndInorderTraversal`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1390) |
+| Validate Binary Search Tree                     | [`validateBinarySearchTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1415)                           |
+| Kth Smallest Element in a BST                   | [`kthSmallestElementInABST`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1430)                           |
+| Lowest Common Ancestor of BST                   | [`lowestCommonAncestorOfBST`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1452)                          |
+| Implement Trie (Prefix Tree)                    | [`implementTriePrefixTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1470)                            |
+| Add and Search Word                             | [`addAndSearchWord`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1480)                                   |
+| Word Search II                                  | [`wordSearchII`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1493)                                       |
 
 <a id="cp-heap"></a>
 #### <span style="color:hsl(22,80%,58%)">Heap</span>
 
 | Problem                      | Test                                                                                                   |
 |------------------------------|--------------------------------------------------------------------------------------------------------|
-| Merge K Sorted Lists (heap)  | [`mergeKSortedListsUsingHeap`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1530) |
-| Top K Frequent Elements      | [`topKFrequentElements`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1546)       |
-| Find Median from Data Stream | [`findMedianFromDataStream`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1562)   |
-| Find Kth Largest Element     | [`findKthLargestElement`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1573)      |
+| Merge K Sorted Lists (heap)  | [`mergeKSortedListsUsingHeap`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1525) |
+| Top K Frequent Elements      | [`topKFrequentElements`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1541)       |
+| Find Median from Data Stream | [`findMedianFromDataStream`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1557)   |
+| Find Kth Largest Element     | [`findKthLargestElement`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1568)      |
 
 <a id="cp-misc"></a>
 #### <span style="color:hsl(160,80%,58%)">Misc</span>
 
 | Problem                                | Test                                                                                       |
 |----------------------------------------|--------------------------------------------------------------------------------------------|
-| Swap Two Numbers (multiple approaches) | [`swapTwoNumbers`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1590) |
-| String Anagrams                        | [`stringAnagrams`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1642) |
-| Two Sum (variant)                      | [`twoSumProblem`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1665)  |
-| Rotate Array                           | [`rotateArray`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1707)    |
+| Swap Two Numbers (multiple approaches) | [`swapTwoNumbers`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1585) |
+| String Anagrams                        | [`stringAnagrams`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1637) |
+| Two Sum (variant)                      | [`twoSumProblem`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1648)  |
+| Rotate Array                           | [`rotateArray`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1690)    |
 
 <a id="design-patterns"></a>
 ## <span style="color:hsl(297,80%,58%)">8. 🏗️ <a name="h-08-design-patterns"><img src="images/icons/heading/README/08-design-patterns.svg" height="36" align="middle" alt="Design patterns"></a></span>
 
 **Package:** [`com/org/learning/core/stream/thread/singleton`](src/test/java/com/org/learning/core/stream/thread/singleton)
 
-| Class                                                                                                           | Description                                                                                                                       |
-|-----------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| [`ProblemSingleton`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingleton.java)         | Classic singleton hardened against reflection, serialization, and cloning attacks (`Serializable` + `Cloneable` with protections) |
-| [`ProblemSingletonEnum`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingletonEnum.java) | Enum-based singleton (Effective Java approach) with a demo `Main`                                                                 |
+| Class                                                                                                           | Description                                                                                                                                        |
+|-----------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`ProblemSingleton`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingleton.java)         | Lazy singleton with double-checked locking. It refuses cloning, returns itself on deserialization, and refuses reflection once the instance exists |
+| [`ProblemSingletonEnum`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingletonEnum.java) | Enum-based singleton (the one *Effective Java* recommends). The JVM itself rules out a second instance, so it needs none of that code              |
 
-[`ProblemSingletonTest`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingletonTest.java) checks both: one instance, and reflection, deserialization and cloning cannot make a second.
+[`ProblemSingletonTest`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingletonTest.java) checks both.
 
 <a id="scratch-pad"></a>
 ## <span style="color:hsl(75,80%,50%)">9. 📝 <a name="h-09-scratch-pad"><img src="images/icons/heading/README/09-scratch-pad.svg" height="36" align="middle" alt="Scratch pad"></a></span>
 
-[`ScrapPad`](src/test/java/ScrapPad.java) (default package) — quick experiments: the BOFA employee exercise plus small helpers (average, case change, even/odd sum, de-dup, starts-with filtering).
+[`ScrapPad`](src/test/java/ScrapPad.java) (default package) — quick experiments with a `main()`: average, upper case, odd numbers, duplicates, filtering and sorting.
 
 ---
-*Note: links above point to specific line numbers and may drift as files are edited.*
+*The links above point to line numbers. They were correct when this was written, and move when a file is edited.*

@@ -221,7 +221,7 @@ function draw(){
     ctx.lineWidth=2; ctx.strokeStyle='#1a1a19'; ctx.stroke();
     if(i===selNode){ ctx.lineWidth=2.5; ctx.strokeStyle='#ffffff'; ctx.beginPath(); ctx.arc(x,y,r+3.5,0,7); ctx.stroke(); }
     // label
-    // test labels only once zoomed in: 119 of them overlap at the default zoom
+    // test labels only once zoomed in: they overlap at the default zoom
     if(scale>(n.test?1.3:0.55) || n.d>=6 || selSet.has(i)){
       ctx.font = (selSet.has(i)? '600 ':'') + Math.max(10, 11*Math.min(scale,1.2)) + 'px system-ui,sans-serif';
       ctx.fillStyle = dim? 'rgba(137,135,129,.4)' : (selSet.has(i)? '#ffffff':'#c3c2b7');

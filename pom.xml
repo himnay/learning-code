@@ -19,7 +19,6 @@
 
     <properties>
         <spring-boot.repackage.skip>true</spring-boot.repackage.skip>
-        <commons-collections4.version>4.6.0</commons-collections4.version>
         <!-- Allure: allure-java's JUnit Jupiter adapter writes target/allure-results while the tests
              run, and allure-maven turns them into an Allure 2 report (github.com/allure-framework/allure2). -->
         <allure-java.version>3.0.0</allure-java.version>
@@ -48,12 +47,6 @@
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-collections4</artifactId>
-            <version>${commons-collections4.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>

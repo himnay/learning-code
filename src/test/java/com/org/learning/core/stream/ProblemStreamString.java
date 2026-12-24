@@ -3,12 +3,9 @@ package com.org.learning.core.stream;
 import com.org.learning.dto.City;
 import com.org.learning.dto.Employee;
 import com.org.learning.dto.Student;
-import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.*;
 import java.util.function.Function;
@@ -18,7 +15,6 @@ import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ExtendWith(MockitoExtension.class)
 public class ProblemStreamString {
 
     @Test
@@ -265,12 +261,12 @@ public class ProblemStreamString {
     @DisplayName("find the string which has unique characters")
     public void uniqueCharacters() {
         // option 1
-        Set set = new HashSet();
+        Set<String> seen = new HashSet<>();
         String string = "beta";
         List<String> dupCharacter = Arrays.stream(string.split(""))
-                .filter(i -> set.add(i) == false)
+                .filter(i -> !seen.add(i))
                 .toList();
-        if (CollectionUtils.isNotEmpty(dupCharacter)) {
+        if (!dupCharacter.isEmpty()) {
             System.out.println("Duplicate character in string " + string);
         } else {
             System.out.println("Unique character in string " + string);
@@ -372,7 +368,7 @@ public class ProblemStreamString {
     }
 
     @Test
-    @DisplayName("Given a List<Employee>, group employees by department and then for each department return a comma-separated string of employee names sorted alphabetically.")
+    @DisplayName("Given a List<Student>, group the students by city and return for each city a comma-separated string of their names, sorted alphabetically.")
     public void groupSeparateAndSort() {
         Student student_1 = new Student("John", City.DUBLIN);
         Student student_2 = new Student("Alpha", City.DUBLIN);
@@ -384,14 +380,11 @@ public class ProblemStreamString {
 
         var students = List.of(student_1, student_2, student_3, student_4, student_5, student_6, student_7);
 
-        Function<List<Student>, String> sortAndCollectStudentName = i -> i.stream()
-                .sorted(Comparator.comparing(Student::name))
-                .map(Student::name)
-                .collect(Collectors.joining(","));
-
+        // sort first: groupingBy keeps the order of the stream inside each group
         Map<City, String> result = students.stream()
+                .sorted(Comparator.comparing(Student::name))
                 .collect(Collectors.groupingBy(Student::city,
-                        Collectors.collectingAndThen(Collectors.toList(), list -> sortAndCollectStudentName.apply(list))));
+                        Collectors.mapping(Student::name, Collectors.joining(","))));
 
         System.out.println(result);
         assertThat(result)

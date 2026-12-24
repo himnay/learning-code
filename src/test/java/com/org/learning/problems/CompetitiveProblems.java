@@ -1,19 +1,13 @@
 package com.org.learning.problems;
 
-import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@ExtendWith(MockitoExtension.class)
 public class CompetitiveProblems {
-
 
     static class ListNode {
         int val;
@@ -147,6 +141,12 @@ public class CompetitiveProblems {
             cur = cur.next;
         }
         return dummy.next;
+    }
+
+    private List<Integer> values(ListNode head) {
+        List<Integer> values = new ArrayList<>();
+        for (ListNode cur = head; cur != null; cur = cur.next) values.add(cur.val);
+        return values;
     }
 
     @Test
@@ -299,7 +299,7 @@ public class CompetitiveProblems {
                 }
             }
         }
-        assertEquals(2, res.size());
+        assertEquals(List.of(List.of(-1, -1, 2), List.of(-1, 0, 1)), res);
     }
 
     @Test
@@ -404,6 +404,8 @@ public class CompetitiveProblems {
     @DisplayName("recursive: foreach num, get subseq with num and without num, only include num if prev was less, cache solution of each; dp=subseq length which must end with each num, curr num must be after a prev dp or by itself")
     public void longestIncreasingSubsequence() {
         int[] nums = {10, 9, 2, 5, 3, 7, 101, 18};
+        // tails[i] is the smallest number that ends an increasing subsequence of length i + 1.
+        // tails is always sorted, so binary search finds the place for x: O(n log n)
         int[] tails = new int[nums.length];
         int size = 0;
         for (int x : nums) {
@@ -458,8 +460,7 @@ public class CompetitiveProblems {
         int target = 7;
         List<List<Integer>> res = new ArrayList<>();
         backtrackCombinationSum(candidates, target, 0, new ArrayList<>(), res);
-        assertTrue(res.stream().anyMatch(l -> l.equals(Arrays.asList(7))));
-        assertTrue(res.stream().anyMatch(l -> l.equals(Arrays.asList(2, 2, 3))));
+        assertEquals(List.of(List.of(2, 2, 3), List.of(7)), res);
     }
 
     private void backtrackCombinationSum(int[] c, int target, int i, List<Integer> cur, List<List<Integer>> res) {
@@ -491,7 +492,8 @@ public class CompetitiveProblems {
     @DisplayName("subarr = arr without first & last, get max of subarr, then pick which of first/last should be added to it")
     public void houseRobberII() {
         int[] nums = {2, 3, 2};
-        int ans = Math.max(robLinear(Arrays.copyOfRange(nums, 0, nums.length - 1)), robLinear(Arrays.copyOfRange(nums, 1, nums.length)));
+        // a single house is both first and last, so both sub-arrays would be empty
+        int ans = nums.length == 1 ? nums[0] : Math.max(robLinear(Arrays.copyOfRange(nums, 0, nums.length - 1)), robLinear(Arrays.copyOfRange(nums, 1, nums.length)));
         assertEquals(3, ans);
     }
 
@@ -608,7 +610,7 @@ public class CompetitiveProblems {
         }
         int overlap = 0;
         for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) if (pac[r][c] && atl[r][c]) overlap++;
-        assertTrue(overlap > 0);
+        assertEquals(7, overlap);
     }
 
     private void flow(int r, int c, boolean[][] vis, int[][] h, int prev) {
@@ -694,6 +696,9 @@ public class CompetitiveProblems {
                 if (indegree.get(nei) == 0) q.offer(nei);
             }
         }
+        // letters in a loop never reach indegree 0, so they are missing from the result: no valid order
+        boolean loop = sb.length() < adj.size();
+        assertFalse(loop);
         assertEquals("wertf", sb.toString());
     }
 
@@ -837,8 +842,7 @@ public class CompetitiveProblems {
             prev = cur;
             cur = next;
         }
-        assertEquals(5, prev.val);
-        assertEquals(4, prev.next.val);
+        assertEquals(List.of(5, 4, 3, 2, 1), values(prev));
     }
 
     @Test
@@ -865,7 +869,11 @@ public class CompetitiveProblems {
     @Test
     @DisplayName("insert each node from one list into the other")
     public void mergeTwoSortedLists() {
-        ListNode a = list(1, 2, 4), b = list(1, 3, 4), dummy = new ListNode(0), tail = dummy;
+        assertEquals(List.of(1, 1, 2, 3, 4, 4), values(merge(list(1, 2, 4), list(1, 3, 4))));
+    }
+
+    private ListNode merge(ListNode a, ListNode b) {
+        ListNode dummy = new ListNode(0), tail = dummy;
         while (a != null && b != null) {
             if (a.val < b.val) {
                 tail.next = a;
@@ -877,25 +885,20 @@ public class CompetitiveProblems {
             tail = tail.next;
         }
         tail.next = (a != null) ? a : b;
-        assertEquals(1, dummy.next.val);
-        assertEquals(1, dummy.next.next.val);
+        return dummy.next;
     }
 
     @Test
-    @DisplayName("divied and conquer, merge lists, N totalnodes, k-lists, O(N*logk). For each list, find min val, insert it into list, use priorityQ to optimize finding min O(N*logk)")
+    @DisplayName("divide and conquer: merge the lists in pairs, then the results in pairs, until one is left; N total nodes, k lists, O(N*logk)")
     public void mergeKSortedLists() {
         ListNode[] lists = {list(1, 4, 5), list(1, 3, 4), list(2, 6)};
-        PriorityQueue<ListNode> pq = new PriorityQueue<>(Comparator.comparingInt(n -> n.val));
-        for (ListNode node : lists) if (node != null) pq.offer(node);
-        ListNode dummy = new ListNode(0), tail = dummy;
-        while (!pq.isEmpty()) {
-            ListNode node = pq.poll();
-            tail.next = node;
-            tail = tail.next;
-            if (node.next != null) pq.offer(node.next);
+        int count = lists.length;
+        while (count > 1) {
+            int merged = 0;
+            for (int i = 0; i < count; i += 2) lists[merged++] = i + 1 < count ? merge(lists[i], lists[i + 1]) : lists[i];
+            count = merged;
         }
-        assertEquals(1, dummy.next.val);
-        assertEquals(1, dummy.next.next.val);
+        assertEquals(List.of(1, 1, 2, 3, 4, 4, 5, 6), values(lists[0]));
     }
 
     @Test
@@ -911,10 +914,7 @@ public class CompetitiveProblems {
             right = right.next;
         }
         left.next = left.next.next;
-        assertEquals(1, dummy.next.val);
-        assertEquals(2, dummy.next.next.val);
-        assertEquals(3, dummy.next.next.next.val);
-        assertEquals(5, dummy.next.next.next.next.val);
+        assertEquals(List.of(1, 2, 3, 5), values(dummy.next));
     }
 
     @Test
@@ -944,10 +944,7 @@ public class CompetitiveProblems {
             first = t1;
             second = t2;
         }
-        assertEquals(1, head.val);
-        assertEquals(4, head.next.val);
-        assertEquals(2, head.next.next.val);
-        assertEquals(3, head.next.next.next.val);
+        assertEquals(List.of(1, 4, 2, 3), values(head));
     }
 
     @Test
@@ -1121,7 +1118,7 @@ public class CompetitiveProblems {
             String key = Arrays.toString(count);
             map.computeIfAbsent(key, k -> new ArrayList<>()).add(s);
         }
-        assertEquals(3, map.size());
+        assertEquals(Set.of(List.of("eat", "tea", "ate"), List.of("tan", "nat"), List.of("bat")), Set.copyOf(map.values()));
     }
 
     @Test
@@ -1133,7 +1130,7 @@ public class CompetitiveProblems {
         boolean valid = true;
         for (char c : s.toCharArray()) {
             if (map.containsValue(c)) stack.push(c);
-            else if (stack.isEmpty() || stack.pop() != map.get(c)) valid = false;
+            else if (stack.isEmpty() || !stack.pop().equals(map.get(c))) valid = false;
         }
         assertTrue(valid && stack.isEmpty());
     }
@@ -1309,8 +1306,7 @@ public class CompetitiveProblems {
             }
             levels.add(level);
         }
-        assertEquals(Arrays.asList(3), levels.get(0));
-        assertEquals(Arrays.asList(9, 20), levels.get(1));
+        assertEquals(List.of(List.of(3), List.of(9, 20), List.of(15, 7)), levels);
     }
 
     @Test
@@ -1322,27 +1318,25 @@ public class CompetitiveProblems {
         root.right.left = new TreeNode(4);
         root.right.right = new TreeNode(5);
         String serialized = serialize(root);
-        TreeNode deserialized = deserialize(serialized);
-        assertEquals(1, deserialized.val);
-        assertEquals(2, deserialized.left.val);
-//        assertEquals(3, deserialized.right.val);
+        assertEquals("1,2,3,N,N,4,5,N,N,N,N", serialized);
+        assertTrue(same(root, deserialize(serialized)));
     }
 
     private String serialize(TreeNode root) {
-        StringBuilder sb = new StringBuilder();
+        if (root == null) return "N";
+        StringBuilder sb = new StringBuilder().append(root.val);
         Queue<TreeNode> q = new ArrayDeque<>();
         q.offer(root);
         while (!q.isEmpty()) {
             TreeNode node = q.poll();
-            if (node == null) {
-                sb.append("N,");
-                continue;
+            // both children are written right away, side by side: that is where deserialize looks for them
+            for (TreeNode child : new TreeNode[]{node.left, node.right}) {
+                if (child == null) sb.append(",N");
+                else {
+                    sb.append(',').append(child.val);
+                    q.offer(child);
+                }
             }
-            sb.append(node.val).append(',');
-            if (node.left != null) q.offer(node.left);
-            else sb.append("N,");
-            if (node.right != null) q.offer(node.right);
-            else sb.append("N,");
         }
         return sb.toString();
     }
@@ -1402,6 +1396,8 @@ public class CompetitiveProblems {
         assertEquals(3, root.val);
         assertEquals(9, root.left.val);
         assertEquals(20, root.right.val);
+        assertEquals(15, root.right.left.val);
+        assertEquals(7, root.right.right.val);
     }
 
     private TreeNode build(int[] pre, int ps, int pe, int[] in, int is, int ie, Map<Integer, Integer> idx) {
@@ -1437,7 +1433,7 @@ public class CompetitiveProblems {
         root.right = new TreeNode(4);
         root.left.right = new TreeNode(2);
         Deque<TreeNode> stack = new ArrayDeque<>();
-        int k = 1;
+        int k = 2;
         TreeNode cur = root;
         while (true) {
             while (cur != null) {
@@ -1448,7 +1444,7 @@ public class CompetitiveProblems {
             if (--k == 0) break;
             cur = cur.right;
         }
-        assertEquals(1, cur.val);
+        assertEquals(2, cur.val);
     }
 
     @Test
@@ -1506,8 +1502,7 @@ public class CompetitiveProblems {
         Set<String> found = new HashSet<>();
         for (int r = 0; r < board.length; r++)
             for (int c = 0; c < board[0].length; c++) dfsWordSearchII(board, r, c, root, "", found);
-        assertTrue(found.contains("oath"));
-        assertTrue(found.contains("eat"));
+        assertEquals(Set.of("oath", "eat"), found);
     }
 
     private void dfsWordSearchII(char[][] board, int r, int c, TrieNode node, String path, Set<String> found) {
@@ -1538,7 +1533,7 @@ public class CompetitiveProblems {
             tail = tail.next;
             if (node.next != null) pq.offer(node.next);
         }
-        assertEquals(1, dummy.next.val);
+        assertEquals(List.of(1, 1, 2, 3, 4, 4, 5, 6), values(dummy.next));
     }
 
     @Test
@@ -1586,7 +1581,7 @@ public class CompetitiveProblems {
     }
 
     @Test
-    @DisplayName("swap two numbers using 4 different ways")
+    @DisplayName("swap two numbers in 5 different ways")
     public void swapTwoNumbers() {
         // Option 1
         int a = 5, b = 10;
@@ -1607,7 +1602,7 @@ public class CompetitiveProblems {
         assertEquals(10, a);
         assertEquals(5, b);
 
-        // Option 3
+        // Option 3: fails if one of the numbers is 0, or if the product doesn't fit into an int
         a = 5;
         b = 10;
         a = a * b; // a = 50
@@ -1640,24 +1635,12 @@ public class CompetitiveProblems {
     @Test
     @DisplayName("find if 2 strings are anagrams")
     public void stringAnagrams() {
-
-        String first = "LISTEN";
-        String second = "SILENT";
-
-        if (first == null || second == null) {
-            System.out.println("Both strings should not be null");
-        } else if (first.length() != second.length()) {
-            System.out.println("Both strings should have same length");
-        } else {
-            String sortedFristString = Arrays.stream(first.split("")).sorted().filter(i -> StringUtils.isNotBlank(i)).collect(Collectors.joining());
-            String sortedSecondString = Arrays.stream(second.split("")).sorted().filter(i -> StringUtils.isNotBlank(i)).collect(Collectors.joining());
-
-            System.out.println("first = " + first + ", second = " + second);
-            System.out.println("SortedFirstString = " + sortedFristString + ", SortedSecondString = " + sortedSecondString);
-            System.out.println("Are both anagrams : " + sortedFristString.equalsIgnoreCase(sortedSecondString));
-            assertTrue(sortedFristString.equalsIgnoreCase(sortedSecondString));
-        }
-
+        // two strings are anagrams if their sorted letters are equal
+        char[] first = "LISTEN".toCharArray();
+        char[] second = "SILENT".toCharArray();
+        Arrays.sort(first);
+        Arrays.sort(second);
+        assertArrayEquals(first, second);
     }
 
     @Test
@@ -1688,16 +1671,16 @@ public class CompetitiveProblems {
         // target = 10
         int[] numbers = {2, 7, 11, 8, 15};
         target = 10;
-        Map<Integer, Integer> map = new HashMap<>();
+        Set<Integer> seen = new HashSet<>();
         pair = null;
         for (int i = 0; i < numbers.length; i++) {
             int complement = target - numbers[i];
-            if (map.containsKey(complement)) {
+            if (seen.contains(complement)) {
                 System.out.println("Pair found : " + complement + " + " + numbers[i] + " = " + target);
                 pair = new int[]{complement, numbers[i]};
                 break;
             }
-            map.put(numbers[i], complement);
+            seen.add(numbers[i]);
         }
         assertArrayEquals(new int[]{2, 8}, pair);
     }

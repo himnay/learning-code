@@ -2,3 +2,6 @@
 *.iml
 target/
 .allure/
+
+# log files
+*.log

@@ -34,12 +34,19 @@ read the solution, change it, and see at once whether it still works. That is al
 in `src/test/java`. The [`learning`](https://github.com/himnay/learning) notes explain the topics and
 link here for running code.
 
+<img src="images/tables/README/overview.webp" width="700" alt="Table: Overview (Java, Tests, Helpers, Reports)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Overview -->
 | Concern | Choice                                                                                              |
 |---------|-----------------------------------------------------------------------------------------------------|
 | Java    | 27, inherited from the `super-pom` 1.2.2 parent's `java.version`, so `maven.compiler.release` is 27 |
 | Tests   | JUnit 6 and AssertJ, from `spring-boot-starter-test` (Spring Boot 4.1.2)                            |
 | Helpers | Lombok 1.18.48 (provided) and `commons-lang3`                                                       |
 | Reports | Allure 2 and a test knowledge graph: see [Test reports](#test-reports)                              |
+
+</details>
 
 <a id="build-and-run"></a>
 ## <span style="color:hsl(185,80%,58%)">2. 🚀 <a name="h-02-build-and-run"><img src="images/icons/heading/README/02-build-and-run.svg" height="36" align="middle" alt="Build and run"></a></span>
@@ -88,10 +95,17 @@ Two classes have a `main()` instead of tests: `ProgramDeadLock` ([6.3](#other-st
 Every test run feeds two reports. Each is a single self-contained HTML file that opens straight from
 the file system, and CI uploads both as the `test-reports` artifact of every run.
 
+<img src="images/tables/README/test-reports.webp" width="700" alt="Table: Test reports (Test knowledge graph, Allure report)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Test reports -->
 | Report               | Produced by                              | Open                                         |
 |----------------------|------------------------------------------|----------------------------------------------|
 | Test knowledge graph | `mvn test`, or any test run from the IDE | `target/test-graph/index.html`               |
 | Allure report        | `mvn test`, then `mvn allure:report`     | `target/site/allure-maven-plugin/index.html` |
+
+</details>
 
 <a id="test-knowledge-graph"></a>
 ### <span style="color:hsl(152,80%,58%)">3.1 Test knowledge graph</span>
@@ -160,11 +174,18 @@ src/test/resources/
 
 **Package:** [`com/org/learning/dto`](src/test/java/com/org/learning/dto)
 
+<img src="images/tables/README/dtos.webp" width="700" alt="Table: DTOs (Employee, Student, City)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: DTOs -->
 | Type                                                           | Description                                                                                           |
 |----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
 | [`Employee`](src/test/java/com/org/learning/dto/Employee.java) | Record with compact-constructor validation (name/age/salary) plus delegating convenience constructors |
 | [`Student`](src/test/java/com/org/learning/dto/Student.java)   | Simple record of `name` + `City`                                                                      |
 | [`City`](src/test/java/com/org/learning/dto/City.java)         | Enum: DUBLIN, GALWAY, LIMERICK, CORK                                                                  |
+
+</details>
 
 [`EmployeeTest`](src/test/java/com/org/learning/dto/EmployeeTest.java) covers the record's validation and its convenience constructors.
 
@@ -178,6 +199,11 @@ src/test/resources/
 
 **Class:** [`ProblemStreamInt`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java)
 
+<img src="images/tables/README/problemstreamint-numeric-stream-exercises.webp" width="700" alt="Table: ProblemStreamInt — numeric stream exercises (Double the even numbers, Min / max of a list, Min / max via reduce, Sum of numbers, Find duplicates, Find missing number in a list, Generate even / odd numbers, …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: ProblemStreamInt — numeric stream exercises -->
 | Exercise                                   | Test                                                                                                    |
 |--------------------------------------------|---------------------------------------------------------------------------------------------------------|
 | Double the even numbers                    | [`evenNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L17)                    |
@@ -193,11 +219,18 @@ src/test/resources/
 | Count even vs odd                          | [`countEvenOddNumbers`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L203)          |
 | Flatten nested lists, top 3 distinct, desc | [`flattenAndDistinctDescending`](src/test/java/com/org/learning/core/stream/ProblemStreamInt.java#L221) |
 
+</details>
+
 <a id="problem-stream-string"></a>
 ### <span style="color:hsl(257,80%,58%)">6.2 ProblemStreamString — string and collection stream exercises</span>
 
 **Class:** [`ProblemStreamString`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java)
 
+<img src="images/tables/README/problemstreamstring-string-and-collection-stream-e.webp" width="671" alt="Table: ProblemStreamString — string and collection stream exercises (Character occurrence count, Filter out null and blank, Map to upper case, Remove duplicates, Merge lists and de-duplicate, Longest word in a list, …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: ProblemStreamString — string and collection stream exercises -->
 | Exercise                                        | Test                                                                                                                    |
 |-------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | Character occurrence count                      | [`occurrenceNumber`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L22)                           |
@@ -225,14 +258,23 @@ src/test/resources/
 | Count and sort by frequency                     | [`countSortFrequency`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L352)                        |
 | Names per city, comma-joine                     | [`groupSeparateAndSort`](src/test/java/com/org/learning/core/stream/ProblemStreamString.java#L372)                      |
 
+</details>
+
 <a id="other-stream-programs"></a>
 ### <span style="color:hsl(35,80%,58%)">6.3 Other stream and concurrency programs</span>
 
+<img src="images/tables/README/other-stream-and-concurrency-programs.webp" width="700" alt="Table: Other stream and concurrency programs (ProblemStreamBOFA, ProblemStreamFindNonRepeat, ProgramDeadLock)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Other stream and concurrency programs -->
 | Class                                                                                                      | Description                                                                                                                                                                    |
 |------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [`ProblemStreamBOFA`](src/test/java/com/org/learning/core/stream/ProblemStreamBOFA.java)                   | Employee-dataset exercise (interview style): lowest and highest salary overall and per department, total and average per department in parallel, and a split at a salary limit |
 | [`ProblemStreamFindNonRepeat`](src/test/java/com/org/learning/core/stream/ProblemStreamFindNonRepeat.java) | First non-repeating character using `groupingBy` into a `LinkedHashMap`, which keeps the order of first appearance                                                             |
 | [`ProgramDeadLock`](src/test/java/com/org/learning/core/stream/ProgramDeadLock.java)                       | Demo with `main()`: two threads take two `ReentrantLock`s in opposite order, and `tryLock` with a time limit keeps them from waiting forever                                   |
+
+</details>
 
 <a id="interview-problems"></a>
 ## <span style="color:hsl(172,80%,58%)">7. 🧩 <a name="h-07-interview-problems"><img src="images/icons/heading/README/07-interview-problems.svg" height="36" align="middle" alt="Interview problems"></a></span>
@@ -242,10 +284,17 @@ src/test/resources/
 <a id="standalone-problems"></a>
 ### <span style="color:hsl(310,80%,58%)">7.1 Standalone problems</span>
 
+<img src="images/tables/README/standalone-problems.webp" width="700" alt="Table: Standalone problems (String rotation check (is s2 a rotation of s1?), Best time to buy/sell stock)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Standalone problems -->
 | Problem                                             | Test                                                                                                                |
 |-----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
 | String rotation check (is `s2` a rotation of `s1`?) | [`ProblemRotationCheck.stringRotationCheck`](src/test/java/com/org/learning/problems/ProblemRotationCheck.java#L11) |
 | Best time to buy/sell stock                         | [`ProblemBuySellStock.buySellStock`](src/test/java/com/org/learning/problems/ProblemBuySellStock.java#L14)          |
+
+</details>
 
 <a id="competitive-problems"></a>
 ### <span style="color:hsl(87,80%,58%)">7.2 CompetitiveProblems — Blind-75-style collection</span>
@@ -259,6 +308,11 @@ One JUnit test per problem, organized below by category. Helper data structures 
 <a id="cp-array"></a>
 #### <span style="color:hsl(225,80%,58%)">Array</span>
 
+<img src="images/tables/README/array.webp" width="700" alt="Table: Array (Two Sum, Best Time to Buy and Sell Stock, Contains Duplicate, Product of Array Except Self, Maximum Subarray, Maximum Product Subarray, Find Minimum in Rotated Sorted Array, Search in Rotated Sorted …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Array -->
 | Problem                              | Test                                                                                                       |
 |--------------------------------------|------------------------------------------------------------------------------------------------------------|
 | Two Sum                              | [`twoSum`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L154)                          |
@@ -272,9 +326,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | 3Sum                                 | [`threeSum`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L284)                        |
 | Container With Most Water            | [`containerWithMostWater`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L307)          |
 
+</details>
+
 <a id="cp-binary"></a>
 #### <span style="color:hsl(2,80%,58%)">Binary / bit manipulation</span>
 
+<img src="images/tables/README/binary-bit-manipulation.webp" width="700" alt="Table: Binary / bit manipulation (Sum of Two Integers (no +), Number of 1 Bits, Counting Bits, Missing Number, Reverse Bits)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Binary / bit manipulation -->
 | Problem                      | Test                                                                                        |
 |------------------------------|---------------------------------------------------------------------------------------------|
 | Sum of Two Integers (no `+`) | [`sumOfTwoIntegers`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L320) |
@@ -283,9 +344,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Missing Number               | [`missingNumber`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L356)    |
 | Reverse Bits                 | [`reverseBits`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L365)      |
 
+</details>
+
 <a id="cp-dynamic-programming"></a>
 #### <span style="color:hsl(140,80%,58%)">Dynamic programming</span>
 
+<img src="images/tables/README/dynamic-programming.webp" width="700" alt="Table: Dynamic programming (Climbing Stairs, Coin Change, Longest Increasing Subsequence, Longest Common Subsequence, Word Break, Combination Sum, House Robber, House Robber II, Decode Ways, Unique Paths, Jump Game)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Dynamic programming -->
 | Problem                        | Test                                                                                                    |
 |--------------------------------|---------------------------------------------------------------------------------------------------------|
 | Climbing Stairs                | [`climbingStairs`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L378)               |
@@ -300,9 +368,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Unique Paths                   | [`uniquePaths`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L527)                  |
 | Jump Game                      | [`jumpGame`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L542)                     |
 
+</details>
+
 <a id="cp-graph"></a>
 #### <span style="color:hsl(277,80%,58%)">Graph</span>
 
+<img src="images/tables/README/graph.webp" width="700" alt="Table: Graph (Clone Graph, Course Schedule, Pacific Atlantic Water Flow, Number of Islands, Longest Consecutive Sequence, Alien Dictionary, Graph Valid Tree, Number of Connected Components)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Graph -->
 | Problem                        | Test                                                                                                   |
 |--------------------------------|--------------------------------------------------------------------------------------------------------|
 | Clone Graph                    | [`cloneGraph`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L551)                  |
@@ -314,9 +389,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Graph Valid Tree               | [`graphValidTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L707)              |
 | Number of Connected Components | [`numberOfConnectedComponents`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L737) |
 
+</details>
+
 <a id="cp-interval"></a>
 #### <span style="color:hsl(55,80%,50%)">Interval</span>
 
+<img src="images/tables/README/interval.webp" width="700" alt="Table: Interval (Insert Interval, Merge Intervals, Non-overlapping Intervals, Meeting Rooms, Meeting Rooms II)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Interval -->
 | Problem                   | Test                                                                                               |
 |---------------------------|----------------------------------------------------------------------------------------------------|
 | Insert Interval           | [`insertInterval`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L764)          |
@@ -325,9 +407,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Meeting Rooms             | [`meetingRooms`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L813)            |
 | Meeting Rooms II          | [`meetingRoomsII`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L823)          |
 
+</details>
+
 <a id="cp-linked-list"></a>
 #### <span style="color:hsl(192,80%,58%)">Linked list</span>
 
+<img src="images/tables/README/linked-list.webp" width="700" alt="Table: Linked list (Reverse a Linked List, Detect Cycle in a Linked List, Merge Two Sorted Lists, Merge K Sorted Lists, Remove Nth Node From End of List, Reorder List)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Linked list -->
 | Problem                          | Test                                                                                                  |
 |----------------------------------|-------------------------------------------------------------------------------------------------------|
 | Reverse a Linked List            | [`reverseALinkedList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L836)         |
@@ -337,9 +426,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Remove Nth Node From End of List | [`removeNthNodeFromEndOfList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L906) |
 | Reorder List                     | [`reorderList`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L922)                |
 
+</details>
+
 <a id="cp-matrix"></a>
 #### <span style="color:hsl(330,80%,58%)">Matrix</span>
 
+<img src="images/tables/README/matrix.webp" width="700" alt="Table: Matrix (Set Matrix Zeroes, Spiral Matrix, Rotate Image, Word Search)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Matrix -->
 | Problem           | Test                                                                                       |
 |-------------------|--------------------------------------------------------------------------------------------|
 | Set Matrix Zeroes | [`setMatrixZeroes`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L952) |
@@ -347,9 +443,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Rotate Image      | [`rotateImage`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L998)     |
 | Word Search       | [`wordSearch`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1020)     |
 
+</details>
+
 <a id="cp-string"></a>
 #### <span style="color:hsl(107,80%,58%)">String</span>
 
+<img src="images/tables/README/string.webp" width="700" alt="Table: String (Longest Substring Without Repeating Characters, Longest Repeating Character Replacement, Minimum Window Substring, Valid Anagram, Group Anagrams, Valid Parentheses, Valid Palindrome, Longest …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: String -->
 | Problem                                        | Test                                                                                                                   |
 |------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
 | Longest Substring Without Repeating Characters | [`longestSubstringWithoutRepeatingCharacters`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1043) |
@@ -363,9 +466,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Palindromic Substrings                         | [`palindromicSubstrings`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1181)                      |
 | Encode and Decode Strings                      | [`encodeAndDecodeStrings`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1203)                     |
 
+</details>
+
 <a id="cp-tree"></a>
 #### <span style="color:hsl(245,80%,58%)">Tree</span>
 
+<img src="images/tables/README/tree.webp" width="860" alt="Table: Tree (Maximum Depth of Binary Tree, Same Tree, Invert / Flip Binary Tree, Binary Tree Maximum Path Sum, Binary Tree Level Order Traversal, Serialize and Deserialize Binary Tree, Subtree of Another Tree, …)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Tree -->
 | Problem                                         | Test                                                                                                                           |
 |-------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
 | Maximum Depth of Binary Tree                    | [`maximumDepthOfBinaryTree`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1211)                           |
@@ -383,9 +493,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Add and Search Word                             | [`addAndSearchWord`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1480)                                   |
 | Word Search II                                  | [`wordSearchII`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1493)                                       |
 
+</details>
+
 <a id="cp-heap"></a>
 #### <span style="color:hsl(22,80%,58%)">Heap</span>
 
+<img src="images/tables/README/heap.webp" width="700" alt="Table: Heap (Merge K Sorted Lists (heap), Top K Frequent Elements, Find Median from Data Stream, Find Kth Largest Element)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Heap -->
 | Problem                      | Test                                                                                                   |
 |------------------------------|--------------------------------------------------------------------------------------------------------|
 | Merge K Sorted Lists (heap)  | [`mergeKSortedListsUsingHeap`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1525) |
@@ -393,9 +510,16 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Find Median from Data Stream | [`findMedianFromDataStream`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1557)   |
 | Find Kth Largest Element     | [`findKthLargestElement`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1568)      |
 
+</details>
+
 <a id="cp-misc"></a>
 #### <span style="color:hsl(160,80%,58%)">Misc</span>
 
+<img src="images/tables/README/misc.webp" width="700" alt="Table: Misc (Swap Two Numbers (multiple approaches), String Anagrams, Two Sum (variant), Rotate Array)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Misc -->
 | Problem                                | Test                                                                                       |
 |----------------------------------------|--------------------------------------------------------------------------------------------|
 | Swap Two Numbers (multiple approaches) | [`swapTwoNumbers`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1585) |
@@ -403,15 +527,24 @@ One JUnit test per problem, organized below by category. Helper data structures 
 | Two Sum (variant)                      | [`twoSumProblem`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1648)  |
 | Rotate Array                           | [`rotateArray`](src/test/java/com/org/learning/problems/CompetitiveProblems.java#L1690)    |
 
+</details>
+
 <a id="design-patterns"></a>
 ## <span style="color:hsl(297,80%,58%)">8. 🏗️ <a name="h-08-design-patterns"><img src="images/icons/heading/README/08-design-patterns.svg" height="36" align="middle" alt="Design patterns"></a></span>
 
 **Package:** [`com/org/learning/core/stream/thread/singleton`](src/test/java/com/org/learning/core/stream/thread/singleton)
 
+<img src="images/tables/README/design-patterns.webp" width="700" alt="Table: Design patterns (ProblemSingleton, ProblemSingletonEnum)">
+
+<details><summary>Table as text (to search, copy and use the links)</summary>
+
+<!-- title: Design patterns -->
 | Class                                                                                                           | Description                                                                                                                                        |
 |-----------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
 | [`ProblemSingleton`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingleton.java)         | Lazy singleton with double-checked locking. It refuses cloning, returns itself on deserialization, and refuses reflection once the instance exists |
 | [`ProblemSingletonEnum`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingletonEnum.java) | Enum-based singleton (the one *Effective Java* recommends). The JVM itself rules out a second instance, so it needs none of that code              |
+
+</details>
 
 [`ProblemSingletonTest`](src/test/java/com/org/learning/core/stream/thread/singleton/ProblemSingletonTest.java) checks both.
 

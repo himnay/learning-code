@@ -13,7 +13,7 @@ public class ProgramDeadLock {
     private static final ReentrantLock lock1 = new ReentrantLock();
     private static final ReentrantLock lock2 = new ReentrantLock();
 
-    public static void main() {
+    static void main() {
         new Thread(() -> takeBoth("Thread 1", lock1, "lock1", lock2, "lock2")).start();
         new Thread(() -> takeBoth("Thread 2", lock2, "lock2", lock1, "lock1")).start();
     }
